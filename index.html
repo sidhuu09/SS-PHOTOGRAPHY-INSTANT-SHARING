@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS PHOTOGRAPHY 09 | Instant Wedding Sharing</title>
+<meta name="description" content="Instant wedding photo sharing by SS PHOTOGRAPHY 09. Scan QR, view and share wedding memories.">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#faf7f2;color:#25211e}
+header{background:#181614;color:white;padding:18px 20px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#d8b77a}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(120deg,#211a15,#4a3827);color:white}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{color:#e9dcc8;line-height:1.7}
+.btn{display:inline-block;padding:13px 22px;border:0;border-radius:6px;background:#c9a66b;color:#20180f;font-weight:bold;cursor:pointer;text-decoration:none;margin:10px 5px}
+section{max-width:1100px;margin:auto;padding:45px 20px}
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{font-size:29px;margin-bottom:10px}
+.section-title p{color:#777}
+.card{background:white;border:1px solid #eee;border-radius:14px;padding:22px;box-shadow:0 6px 22px #00000008}
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.event-card h3{margin:10px 0}
+.event-card p{color:#777;line-height:1.6}
+.qr-area{text-align:center;max-width:500px;margin:25px auto}
+.qr-area img{width:220px;height:220px;margin:15px auto;display:block;background:white;padding:10px;border:1px solid #eee}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
+.upload-box{text-align:center;border:2px dashed #d3c4ad;border-radius:12px;padding:30px}
+#preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:20px}
+#preview img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.note{font-size:13px;color:#8b6b3e;line-height:1.6;margin-top:12px}
+footer{text-align:center;padding:25px;background:#181614;color:#ddd}
+@media(max-width:600px){
+ nav{flex-direction:column}
+ nav a{margin:5px}
+ .hero h1{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">SS <span>PHOTOGRAPHY 09</span></div>
+<div>
+<a href="#events">Events</a>
+<a href="#qr">QR Sharing</a>
+<a href="#upload">Upload</a>
+</div>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Every Moment.<br>Shared Instantly.</h1>
+<p>Capture beautiful wedding memories and share them with everyone.<br>
+Powered by SS PHOTOGRAPHY 09.</p>
+<a class="btn" href="#qr">Open QR Sharing</a>
+<a class="btn" href="#upload">Share Photos</a>
+</div>
+
+<section id="events">
+<div class="section-title">
+<h2>Wedding Events</h2>
+<p>Explore event memories and share your photographs.</p>
+</div>
+
+<div class="event-grid">
+<div class="card event-card">
+<h3>💍 Wedding Gallery</h3>
+<p>All wedding memories in one place.</p>
+<a href="#qr" class="btn">Open Gallery</a>
+</div>
+
+<div class="card event-card">
+<h3>📸 Guest Photo Sharing</h3>
+<p>Guests can select their photos to share.</p>
+<a href="#upload" class="btn">Share Photos</a>
+</div>
+
+<div class="card event-card">
+<h3>✨ Live Memories</h3>
+<p>A place for guests to see shared moments.</p>
+<a href="#gallery" class="btn">View Gallery</a>
+</div>
+</div>
+</section>
+
+<section id="qr">
+<div class="section-title">
+<h2>Scan & Share</h2>
+<p>Scan the QR code to open this website.</p>
+</div>
+
+<div class="card qr-area">
+<h3>SS PHOTOGRAPHY 09</h3>
+<p>Wedding Photo Sharing</p>
+<img id="qrImage" alt="Website QR Code">
+<p id="qrLink"></p>
+<button class="btn" onclick="shareWebsite()">Share Website</button>
+<button class="btn" onclick="downloadQR()">Save QR Code</button>
+</div>
+</section>
+
+<section id="upload">
+<div class="section-title">
+<h2>Share Your Photos</h2>
+<p>Select photographs from your phone.</p>
+</div>
+
+<div class="card upload-box">
+<label for="photoInput"><strong>📷 Select Photos</strong></label>
+<input id="photoInput" type="file" accept="image/*" multiple>
+<div id="preview"></div>
+<button class="btn" onclick="previewPhotos()">Preview Photos</button>
+<p class="note">
+This first version only previews photos on your device.
+Online upload and live sharing will be connected to the secure storage system in the next setup steps.
+</p>
+</div>
+</section>
+
+<section id="gallery">
+<div class="section-title">
+<h2>Gallery Preview</h2>
+<p>Wedding moments • Beautiful memories • Shared together</p>
+</div>
+<div class="card" style="text-align:center">
+<h3>Our Live Gallery</h3>
+<p style="margin-top:10px;color:#777">
+Once Firebase photo storage is connected, uploaded event photos will appear here.
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 SS PHOTOGRAPHY 09</p>
+<p style="margin-top:8px">Instant Wedding Photo Sharing</p>
+</footer>
+
+<script>
+const websiteURL = window.location.href;
+
+document.getElementById("qrLink").textContent = websiteURL;
+document.getElementById("qrImage").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" +
+encodeURIComponent(websiteURL);
+
+function shareWebsite(){
+ if(navigator.share){
+  navigator.share({
+   title:"SS PHOTOGRAPHY 09",
+   text:"Open our wedding photo sharing website",
+   url:websiteURL
+  });
+ }else{
+  navigator.clipboard.writeText(websiteURL);
+  alert("Website link copied!");
+ }
+}
+
+function downloadQR(){
+ const img=document.getElementById("qrImage");
+ const link=document.createElement("a");
+ link.href=img.src;
+ link.download="SS-PHOTOGRAPHY-QR.png";
+ link.click();
+}
+
+function previewPhotos(){
+ const files=document.getElementById("photoInput").files;
+ const preview=document.getElementById("preview");
+ preview.innerHTML="";
+
+ if(!files.length){
+  alert("Please select photos first.");
+  return;
+ }
+
+ Array.from(files).forEach(file=>{
+  if(!file.type.startsWith("image/"))return;
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  preview.appendChild(img);
+ });
+}
+</script>
+
+</body>
+</html>
